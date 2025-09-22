@@ -126,6 +126,7 @@ func (e *logsExporter) pushLogsData(ctx context.Context, ld plog.Logs) error {
 					scopeVersion,
 					scopeAttrMap,
 					logAttrMap,
+					r.EventName(),
 				)
 				if appendErr != nil {
 					return fmt.Errorf("failed to append log row: %w", appendErr)

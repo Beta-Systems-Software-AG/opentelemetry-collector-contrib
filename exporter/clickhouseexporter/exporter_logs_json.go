@@ -137,6 +137,7 @@ func (e *logsJSONExporter) pushLogsData(ctx context.Context, ld plog.Logs) error
 					scopeVersion,
 					scopeAttrBytes,
 					logAttrBytes,
+					r.EventName(),
 				)
 				if appendErr != nil {
 					return fmt.Errorf("failed to append json log row: %w", appendErr)

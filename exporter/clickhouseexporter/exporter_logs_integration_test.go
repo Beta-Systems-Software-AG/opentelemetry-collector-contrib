@@ -55,6 +55,7 @@ func verifyExportLogs(t *testing.T, exporter *logsExporter, mapBody bool) {
 		ScopeVersion       string            `ch:"ScopeVersion"`
 		ScopeAttributes    map[string]string `ch:"ScopeAttributes"`
 		LogAttributes      map[string]string `ch:"LogAttributes"`
+		EventName          string            `ch:"EventName"`
 	}
 
 	expectedLog := log{
@@ -79,6 +80,7 @@ func verifyExportLogs(t *testing.T, exporter *logsExporter, mapBody bool) {
 		LogAttributes: map[string]string{
 			"service.namespace": "default",
 		},
+		EventName: "test_event",
 	}
 	if mapBody {
 		expectedLog.Body = `{"error":"message"}`
@@ -123,6 +125,7 @@ func simpleLogs(count int, mapBody bool) plog.Logs {
 		r.SetFlags(plog.DefaultLogRecordFlags)
 		r.SetTraceID([16]byte{1, 2, 3, byte(i)})
 		r.SetSpanID([8]byte{1, 2, 3, byte(i)})
+		r.SetEventName("test_event")
 	}
 	return logs
 }
