@@ -124,6 +124,16 @@ WHERE JSONExtractFloat(Body, 'bytes') > 1000
 Limit 100;
 ```
 
+- Find log with event name.
+
+```sql
+SELECT Timestamp as log_time, Body, EventName
+FROM otel_logs
+WHERE EventName = 'my.custom.event'
+  AND Timestamp >= NOW() - INTERVAL 1 HOUR
+LIMIT 100;
+```
+
 ### Traces
 
 - Find spans with specific attribute.
